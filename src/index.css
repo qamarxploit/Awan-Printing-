@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Awan Printing Press — design tokens
+   Palette derived from the logo: deep navy, electric/cyan blue and
+   yellow-gold on clean white / light grey. No pink or magenta in UI.
+---------------------------------------------------------------- */
+@theme {
+  --font-display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-navy-950: #050d22;
+  --color-navy-900: #081433;
+  --color-navy-800: #0b1d4a;
+  --color-navy-700: #12296a;
+  --color-navy-600: #1c3a8a;
+
+  --color-electric: #00aeef;
+  --color-electric-600: #0095d4;
+  --color-electric-700: #0069a8;
+
+  --color-gold: #ffc20e;
+  --color-gold-600: #e5a800;
+
+  --color-ink: #0e1630;
+  --color-slate-body: #4a5570;
+  --color-mist: #f3f6fa;
+  --color-line: #e2e8f1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: #fff;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-electric);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold);
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-navy-900);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* subtle print-halftone dot texture for dark sections */
+  .halftone {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.4px);
+    background-size: 18px 18px;
+  }
+  .halftone-dark {
+    background-image: radial-gradient(rgba(8, 20, 51, 0.08) 1px, transparent 1.4px);
+    background-size: 18px 18px;
+  }
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+  }
+  .glass-dark {
+    background: rgba(8, 20, 51, 0.55);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+}
