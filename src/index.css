@@ -2,8 +2,8 @@
 
 /* ---------------------------------------------------------------
    Awan Printing Press — design tokens
-   Palette derived from the logo: deep navy, electric/cyan blue and
-   yellow-gold on clean white / light grey. No pink or magenta in UI.
+   Theme updated to deep navy with sky-blue accents, smooth
+   gradient ring/border accents, and mobile blur-glass bar support.
 ---------------------------------------------------------------- */
 @theme {
   --font-display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
@@ -15,12 +15,12 @@
   --color-navy-700: #12296a;
   --color-navy-600: #1c3a8a;
 
-  --color-electric: #00aeef;
-  --color-electric-600: #0095d4;
-  --color-electric-700: #0069a8;
+  --color-electric: #0ea5e9;
+  --color-electric-600: #0284c7;
+  --color-electric-700: #0369a1;
 
-  --color-gold: #ffc20e;
-  --color-gold-600: #e5a800;
+  --color-gold: #38bdf8;
+  --color-gold-600: #0284c7;
 
   --color-ink: #0e1630;
   --color-slate-body: #4a5570;
@@ -56,7 +56,7 @@
   }
   ::selection {
     background: var(--color-gold);
-    color: var(--color-navy-900);
+    color: var(--color-navy-950);
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -92,5 +92,34 @@
     -webkit-backdrop-filter: blur(16px) saturate(150%);
     backdrop-filter: blur(16px) saturate(150%);
     border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .mobile-blur-bar {
+    background: rgba(8, 20, 51, 0.72);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    backdrop-filter: blur(20px) saturate(170%);
+    border-top: 1px solid rgba(125, 211, 252, 0.25);
+  }
+  .gradient-ring {
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .gradient-ring::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, #38bdf8, #0284c7, #bae6fd, #0ea5e9);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  .gradient-ring:hover::before,
+  .gradient-ring:focus-visible::before,
+  .group:hover .gradient-ring::before {
+    opacity: 1;
   }
 }

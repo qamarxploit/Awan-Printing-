@@ -1,13 +1,37 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, ArrowUpRight } from "lucide-react";
 import { NAV, SITE } from "@/data/site";
 import { waLink } from "@/lib/whatsapp";
 import { cn } from "@/utils/cn";
 import { Logo } from "./Logo";
 import { Button } from "./Button";
 import { WhatsAppIcon } from "./icons";
+
+function ThreeLinesIcon({ open }: { open: boolean }) {
+  return (
+    <span className="flex w-5 flex-col items-center justify-center gap-1.5" aria-hidden="true">
+      <span
+        className={cn(
+          "h-0.5 w-5 rounded-full bg-current transition-transform duration-200",
+          open && "translate-y-2 rotate-45",
+        )}
+      />
+      <span
+        className={cn(
+          "h-0.5 w-5 rounded-full bg-current transition-opacity duration-200",
+          open && "opacity-0",
+        )}
+      />
+      <span
+        className={cn(
+          "h-0.5 w-5 rounded-full bg-current transition-transform duration-200",
+          open && "-translate-y-2 -rotate-45",
+        )}
+      />
+    </span>
+  );
+}
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -72,7 +96,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <Button to="/contact" size="sm" variant="gold" className="hidden sm:inline-flex">
-            Get a Quote <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            Get a Quote
           </Button>
           <button
             type="button"
@@ -80,9 +104,9 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid h-11 w-11 place-items-center rounded-lg border border-white/15 text-white transition hover:bg-white/10 lg:hidden"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-sky-300/30 bg-white/5 text-white transition hover:border-sky-300 hover:bg-white/10 lg:hidden"
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            <ThreeLinesIcon open={open} />
           </button>
         </div>
       </nav>
@@ -111,7 +135,6 @@ export function Navbar() {
                     }
                   >
                     {l.label}
-                    <ArrowUpRight className="h-4 w-4 opacity-50" />
                   </NavLink>
                 </motion.li>
               ))}

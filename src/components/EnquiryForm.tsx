@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
-import { AlertCircle, CheckCircle2, Info } from "lucide-react";
 import { PRODUCTS, SERVICES } from "@/data/catalog";
 import { clean, enquiryMessage, validateEnquiry, waLink, type EnquiryFields, type FieldErrors } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./icons";
@@ -12,7 +11,7 @@ const empty: EnquiryFields = { name: "", service: "", quantity: "", message: "" 
 const inputCls = (invalid: boolean) =>
   cn(
     "mt-2 w-full rounded-lg border bg-white px-4 py-3.5 text-[0.97rem] text-navy-900 placeholder:text-slate-400 transition focus:border-electric focus:outline-none focus:ring-4 focus:ring-electric/15",
-    invalid ? "border-red-500" : "border-line hover:border-navy-900/40",
+    invalid ? "border-red-500" : "border-line hover:border-sky-400",
   );
 
 export function EnquiryForm() {
@@ -59,8 +58,8 @@ export function EnquiryForm() {
 
   const err = (k: keyof EnquiryFields) =>
     errors[k] ? (
-      <p id={`${k}-err`} role="alert" className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-red-600">
-        <AlertCircle className="h-4 w-4 shrink-0" /> {errors[k]}
+      <p id={`${k}-err`} role="alert" className="mt-1.5 text-sm font-medium text-red-600">
+        {errors[k]}
       </p>
     ) : null;
 
@@ -136,19 +135,17 @@ export function EnquiryForm() {
 
       <button
         type="submit"
-        className="group inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#1fa855] px-7 py-4 text-base font-semibold text-white shadow-[0_10px_26px_-10px_rgba(31,168,85,0.8)] transition hover:-translate-y-0.5 hover:bg-[#188a45] sm:w-auto"
+        className="gradient-ring group inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#1fa855] px-7 py-4 text-base font-semibold text-white shadow-[0_10px_26px_-10px_rgba(31,168,85,0.8)] transition hover:-translate-y-0.5 hover:bg-[#188a45] sm:w-auto"
       >
         <WhatsAppIcon className="h-5 w-5" /> Send Enquiry via WhatsApp
       </button>
 
-      <p className="flex items-start gap-2 text-sm leading-relaxed text-slate-body">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-electric-700" />
+      <p className="text-sm leading-relaxed text-slate-body">
         This opens WhatsApp with your message ready to send. Nothing is stored or submitted until you press Send in WhatsApp.
       </p>
 
       {sent && (
-        <div role="status" className="flex items-start gap-3 rounded-lg border border-green-600/30 bg-green-50 p-4 text-sm leading-relaxed text-green-900">
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-700" />
+        <div role="status" className="rounded-lg border border-green-600/30 bg-green-50 p-4 text-sm leading-relaxed text-green-900">
           <p>
             WhatsApp should now be open with your enquiry. Please press <strong>Send</strong> there to message us. If nothing opened,{" "}
             <a href={sent} target="_blank" rel="noopener noreferrer" className="font-semibold underline">

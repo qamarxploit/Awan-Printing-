@@ -53,6 +53,14 @@ export const NAV = [
   { to: "/contact", label: "Contact" },
 ] as const;
 
+export const MOBILE_BOTTOM_NAV = [
+  { to: "/", label: "Home" },
+  { to: "/services", label: "Services" },
+  { to: "/products", label: "Products" },
+  { to: "/portfolio", label: "Portfolio" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
 /* ------------------ Items awaiting owner verification ------------------ */
 
 /**

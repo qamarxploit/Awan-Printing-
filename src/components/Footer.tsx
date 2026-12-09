@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { Mail, MapPin, Phone } from "lucide-react";
 import { NAV, SITE, SOCIALS } from "@/data/site";
 import { waLink } from "@/lib/whatsapp";
 import { Logo } from "./Logo";
@@ -38,7 +37,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Awan Printing Press on ${s.label}`}
-                  className="grid h-11 w-11 place-items-center rounded-lg border border-white/15 text-white/80 transition hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-navy-900"
+                  className="gradient-ring grid h-11 w-11 place-items-center rounded-lg border border-white/15 text-white/80 transition hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-navy-900"
                 >
                   <Icon className="h-5 w-5" />
                 </a>
@@ -76,23 +75,22 @@ export function Footer() {
             <h3 className="text-xs font-bold uppercase tracking-[0.22em] text-gold">Contact</h3>
             <ul className="mt-5 space-y-4 text-[0.95rem]">
               <li>
-                <a href={`tel:${SITE.phoneTel}`} className={`${link} flex items-start gap-3`}>
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-electric" /> {SITE.phoneDisplay}
+                <a href={`tel:${SITE.phoneTel}`} className={`${link} block`}>
+                  {SITE.phoneDisplay}
                 </a>
               </li>
               <li>
-                <a href={waLink()} target="_blank" rel="noopener noreferrer" className={`${link} flex items-start gap-3`}>
-                  <WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-electric" /> WhatsApp us
+                <a href={waLink()} target="_blank" rel="noopener noreferrer" className={`${link} inline-flex items-center gap-2.5`}>
+                  <WhatsAppIcon className="h-4 w-4 shrink-0 text-electric" /> WhatsApp us
                 </a>
               </li>
               <li>
-                <a href={`mailto:${SITE.email}`} className={`${link} flex items-start gap-3 break-all`}>
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-electric" /> {SITE.email}
+                <a href={`mailto:${SITE.email}`} className={`${link} block break-all`}>
+                  {SITE.email}
                 </a>
               </li>
               <li>
-                <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className={`${link} flex items-start gap-3`}>
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-electric" />
+                <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className={`${link} block`}>
                   <span>
                     {SITE.addressLine},<br />
                     {SITE.addressCity}

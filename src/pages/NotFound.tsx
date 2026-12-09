@@ -11,8 +11,10 @@ export default function NotFound() {
         <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">This page didn't make it to print.</h1>
         <p className="mt-4 text-lg text-white/70">The page you are looking for doesn't exist or may have moved.</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <Button to="/">Back to Home</Button>
-          <Button to="/contact" variant="outlineDark">
+          <Button to="/" className="gradient-ring">
+            Back to Home
+          </Button>
+          <Button to="/contact" variant="outlineDark" className="gradient-ring">
             Contact Us
           </Button>
         </div>

@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { Info } from "lucide-react";
 import { PRODUCTS, PRODUCT_CATEGORIES } from "@/data/catalog";
 import { PRICE_LIST } from "@/data/site";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -43,10 +42,10 @@ export default function Products() {
                 aria-selected={cat === c}
                 onClick={() => setCat(c)}
                 className={cn(
-                  "rounded-full border px-4 py-2 text-sm font-semibold transition",
+                  "gradient-ring rounded-full border px-4 py-2 text-sm font-semibold transition",
                   cat === c
                     ? "border-navy-900 bg-navy-900 text-white shadow-sm"
-                    : "border-line bg-white text-navy-900 hover:border-navy-900",
+                    : "border-line bg-white text-navy-900 hover:border-sky-400",
                 )}
               >
                 {c}
@@ -70,8 +69,7 @@ export default function Products() {
             ))}
           </div>
 
-          <Reveal className="mt-10 flex items-start gap-3 rounded-xl border border-line bg-white p-5 text-sm leading-relaxed text-slate-body">
-            <Info className="mt-0.5 h-5 w-5 shrink-0 text-electric-700" />
+          <Reveal className="gradient-ring mt-10 rounded-xl border border-line bg-white p-5 text-sm leading-relaxed text-slate-body">
             <p>
               Product images are illustrative visuals, not photographs of completed customer orders. Sizes, paper, finishes and quantities are discussed and confirmed with you when you enquire. Looking for something not listed? We handle{" "}
               <strong className="text-navy-900">all kinds of printing and designing</strong>, so just ask.

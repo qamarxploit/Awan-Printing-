@@ -1,12 +1,11 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
 import type { Product } from "@/data/catalog";
 import { quoteMessage, waLink } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./icons";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:border-navy-900/30 hover:shadow-[0_24px_45px_-22px_rgba(8,20,51,0.35)]">
+    <article className="gradient-ring group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/50 hover:shadow-[0_24px_45px_-22px_rgba(8,20,51,0.35)]">
       <div className="relative aspect-[4/3] overflow-hidden bg-mist">
         <img
           src={product.image}
@@ -29,15 +28,15 @@ export function ProductCard({ product }: { product: Product }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Request a quote for ${product.name} on WhatsApp`}
-            className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-electric-700"
+            className="gradient-ring inline-flex items-center gap-2 rounded-full bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-electric-700"
           >
             <WhatsAppIcon className="h-4 w-4" /> Request a Quote
           </a>
           <Link
             to={`/contact?service=${encodeURIComponent(product.name)}`}
-            className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-sm font-semibold text-navy-900 underline-offset-4 hover:text-electric-700 hover:underline"
+            className="inline-flex items-center rounded-full px-2 py-1 text-sm font-semibold text-navy-900 underline-offset-4 hover:text-electric-700 hover:underline"
           >
-            Enquiry form <ArrowUpRight className="h-3.5 w-3.5" />
+            Enquiry form
           </Link>
         </div>
       </div>

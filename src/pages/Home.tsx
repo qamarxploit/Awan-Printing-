@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Palette, Printer, MapPin } from "lucide-react";
 import { IMG, PRODUCTS, SERVICES } from "@/data/catalog";
 import { NAV } from "@/data/site";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -31,9 +30,9 @@ function CropMarks({ className = "" }: { className?: string }) {
 
 function Hero() {
   const facts = [
-    { icon: Palette, title: "Design + Print", text: "Design and printing under one roof" },
-    { icon: Printer, title: `5 Years`, text: "Graphic & print media design experience" },
-    { icon: MapPin, title: "Wah Cantt", text: "Serving Taxila and nearby areas too" },
+    { title: "Design + Print", text: "Design and printing under one roof" },
+    { title: "5 Years", text: "Graphic & print media design experience" },
+    { title: "Wah Cantt", text: "Serving Taxila and nearby areas too" },
   ];
   return (
     <section className="on-dark relative overflow-hidden bg-navy-900 text-white">
@@ -47,7 +46,7 @@ function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="glass-dark inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-gold sm:text-xs"
+            className="glass-dark gradient-ring inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-gold sm:text-xs"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-gold" /> Printing • Designing • Branding
           </motion.p>
@@ -78,10 +77,10 @@ function Hero() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-wrap lg:items-center"
           >
-            <Button to="/services" size="lg">
-              Explore Our Services <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+            <Button to="/services" size="lg" className="gradient-ring">
+              Explore Our Services
             </Button>
-            <Button to="/contact" variant="outlineDark" size="lg">
+            <Button to="/contact" variant="outlineDark" size="lg" className="gradient-ring">
               Get a Free Quote
             </Button>
 
@@ -91,28 +90,27 @@ function Hero() {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="glass-dark inline-flex items-center gap-1 rounded-full border border-white/15 px-3.5 py-2 text-xs font-semibold text-white/85 transition hover:border-gold hover:bg-gold hover:text-navy-950"
+                  className="glass-dark gradient-ring inline-flex items-center rounded-full border border-white/15 px-3.5 py-2 text-xs font-semibold text-white/85 transition hover:border-gold hover:bg-gold hover:text-navy-950"
                 >
                   {item.label}
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
                 </Link>
               ))}
             </div>
           </motion.div>
         </div>
 
-        {/* art-directed composition: smaller and slightly higher on desktop */}
+        {/* art-directed composition: smaller secondary image overlaps onto the main image on both mobile and desktop */}
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto w-full max-w-xl lg:-mt-8 lg:max-w-[26rem]"
+          className="relative mx-auto w-full max-w-xl pb-8 lg:-mt-8 lg:max-w-[26rem] lg:pb-6"
         >
           <CropMarks className="-inset-3 sm:-inset-4 lg:-inset-3" />
-          <div className="relative aspect-[4/3.3] overflow-hidden rounded-xl shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] ring-1 ring-white/15">
+          <div className="gradient-ring relative aspect-[4/3.3] overflow-hidden rounded-xl shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] ring-1 ring-white/15">
             <img
               src={IMG.hero}
-              alt="Printed business cards, brochures, letterhead, packaging box, sticker roll and colour swatches in navy, blue and gold"
+              alt="Printed business cards, brochures, letterhead, packaging box, sticker roll and colour swatches in navy and sky blue"
               className="h-full w-full object-cover"
               fetchPriority="high"
             />
@@ -120,16 +118,16 @@ function Hero() {
           </div>
 
           <motion.div
-            animate={{ y: [0, -8, 0] }}
+            animate={{ y: [0, -6, 0] }}
             transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-8 -left-2 w-36 overflow-hidden rounded-lg border-4 border-white shadow-2xl sm:-left-8 sm:w-48 lg:-bottom-6 lg:-left-6 lg:w-36"
+            className="gradient-ring relative z-20 -mt-14 ml-2 w-28 overflow-hidden rounded-lg border-4 border-white shadow-2xl sm:-mt-16 sm:ml-4 sm:w-36 lg:absolute lg:-bottom-4 lg:-left-6 lg:mt-0 lg:ml-0 lg:w-32"
           >
-            <img src={IMG.wedding} alt="Wedding invitation with gold detailing" className="aspect-[3/4] w-full object-cover" loading="eager" />
+            <img src={IMG.wedding} alt="Wedding invitation card" className="aspect-[3/4] w-full object-cover" loading="eager" />
           </motion.div>
 
-          <div className="glass-dark absolute -right-1 bottom-6 max-w-[11.5rem] rounded-lg p-4 sm:-right-5 sm:max-w-[13rem] lg:-right-4 lg:bottom-4 lg:max-w-[11.5rem] lg:p-3">
+          <div className="glass-dark gradient-ring relative z-20 -mt-12 ml-auto max-w-[12rem] rounded-lg p-3.5 sm:-mt-14 sm:max-w-[13.5rem] lg:absolute lg:-right-4 lg:bottom-3 lg:mt-0 lg:max-w-[11.5rem] lg:p-3">
             <p className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-gold">Complete solutions</p>
-            <p className="mt-1.5 text-sm leading-snug text-white/90 lg:text-xs">
+            <p className="mt-1 text-xs leading-snug text-white/90">
               Cards, banners, labels, packaging, stationery & custom merchandise.
             </p>
           </div>
@@ -137,16 +135,14 @@ function Hero() {
       </div>
 
       <div className="relative border-t border-white/10 bg-navy-950/40">
-        <div className="mx-auto grid max-w-7xl gap-px px-5 sm:grid-cols-3 sm:px-8">
+        <div className="mx-auto grid max-w-7xl gap-4 px-5 py-5 sm:grid-cols-3 sm:gap-5 sm:px-8">
           {facts.map((f) => (
-            <div key={f.title} className="flex items-center gap-4 py-5 sm:px-4 sm:first:pl-0">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-white/10 text-gold">
-                <f.icon className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="font-display text-lg font-bold">{f.title}</p>
-                <p className="text-sm text-white/60">{f.text}</p>
-              </div>
+            <div
+              key={f.title}
+              className="gradient-ring rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 transition hover:border-sky-400/50"
+            >
+              <p className="font-display text-lg font-bold text-gold">{f.title}</p>
+              <p className="mt-1 text-sm text-white/65">{f.text}</p>
             </div>
           ))}
         </div>
@@ -168,8 +164,8 @@ function FeaturedServices() {
             description="Complete printing, designing, and branding solutions for businesses, organizations, and individuals."
           />
           <Reveal>
-            <Button to="/services" variant="outline">
-              All Services <ArrowRight className="h-4 w-4" />
+            <Button to="/services" variant="outline" className="gradient-ring">
+              All Services
             </Button>
           </Reveal>
         </div>
@@ -179,7 +175,7 @@ function FeaturedServices() {
             <Reveal key={s.id} delay={(i % 2) * 0.1} className={SPANS[i]}>
               <Link
                 to={`/services?focus=${s.id}`}
-                className="group relative block h-80 overflow-hidden rounded-xl bg-navy-900 sm:h-[22rem]"
+                className="gradient-ring group relative block h-80 overflow-hidden rounded-xl bg-navy-900 sm:h-[22rem]"
                 aria-label={`${s.title} — view details`}
               >
                 <img
@@ -195,9 +191,6 @@ function FeaturedServices() {
                   <h3 className="mt-2 text-2xl font-bold leading-tight">{s.title}</h3>
                   <p className="mt-2 max-w-md text-sm text-white/75">{s.items.slice(0, 4).join(" · ")}</p>
                 </div>
-                <span className="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-navy-900 opacity-0 transition-all duration-300 group-hover:opacity-100">
-                  <ArrowUpRight className="h-5 w-5" />
-                </span>
               </Link>
             </Reveal>
           ))}
@@ -209,7 +202,7 @@ function FeaturedServices() {
             <Link
               key={s.id}
               to={`/services?focus=${s.id}`}
-              className="rounded-md border border-line bg-mist px-3.5 py-2 text-sm font-medium text-navy-900 transition hover:border-navy-900 hover:bg-navy-900 hover:text-white"
+              className="gradient-ring rounded-md border border-line bg-mist px-3.5 py-2 text-sm font-medium text-navy-900 transition hover:border-navy-900 hover:bg-navy-900 hover:text-white"
             >
               {s.title}
             </Link>
@@ -232,15 +225,17 @@ function SelectedProducts() {
             description="A selection of what we print. Prices are shared on request, so message us for a quote."
           />
           <Reveal>
-            <Button to="/products" variant="outline">
-              View All Products <ArrowRight className="h-4 w-4" />
+            <Button to="/products" variant="outline" className="gradient-ring">
+              View All Products
             </Button>
           </Reveal>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((p, i) => (
             <Reveal key={p.id} delay={i * 0.08}>
-              <ProductCard product={p} />
+              <div className="gradient-ring rounded-xl">
+                <ProductCard product={p} />
+              </div>
             </Reveal>
           ))}
         </div>
